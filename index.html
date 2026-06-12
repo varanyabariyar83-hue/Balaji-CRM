@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balaji Homes — Leads CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A84C; --gold-light:#E8C96A; --gold-dark:#8B6914;
+    --black:#0A0A0A; --black-mid:#121212; --black-soft:#1A1A1A; --black-card:#161616;
+    --white:#fff; --white-dim:rgba(255,255,255,.85); --white-muted:rgba(255,255,255,.5);
+    --border:rgba(201,168,76,.2); --border-strong:rgba(201,168,76,.45);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;min-height:100vh}
+  a{color:inherit}
+  header{padding:22px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);z-index:20}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.02em}
+  .brand span{color:var(--gold)}
+  .brand small{display:block;font-family:'Inter';font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);margin-top:2px}
+  .head-actions{display:flex;gap:10px;align-items:center}
+  button{font-family:'Inter';cursor:pointer;border:none}
+  .btn{background:var(--gold);color:var(--black);padding:9px 18px;border-radius:6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:background .2s}
+  .btn:hover{background:var(--gold-light)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--border-strong)}
+  .btn.ghost:hover{background:rgba(201,168,76,.1)}
+  .wrap{padding:28px 32px;max-width:1500px;margin:0 auto}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:26px}
+  .kpi{background:var(--black-card);border:1px solid var(--border);border-radius:10px;padding:20px}
+  .kpi .n{font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--gold);line-height:1}
+  .kpi .l{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white-muted);margin-top:8px}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .toolbar input,.toolbar select{background:var(--black-soft);border:1px solid var(--border);color:var(--white);padding:10px 14px;border-radius:6px;font-family:'Inter';font-size:.85rem;outline:none}
+  .toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+  .toolbar input{flex:1;min-width:220px}
+  .toolbar select option{background:var(--black-soft)}
+  .table-wrap{background:var(--black-card);border:1px solid var(--border);border-radius:10px;overflow:auto}
+  table{width:100%;border-collapse:collapse;min-width:980px}
+  th{text-align:left;padding:14px 16px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);border-bottom:1px solid var(--border);white-space:nowrap;background:var(--black-mid);position:sticky;top:0}
+  td{padding:14px 16px;font-size:.84rem;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;color:var(--white-dim)}
+  tr:hover td{background:rgba(201,168,76,.04)}
+  .name{color:var(--white);font-weight:500}
+  .muted{color:var(--white-muted);font-size:.76rem}
+  .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .b-new{background:rgba(201,168,76,.18);color:var(--gold-light)}
+  .b-contacted{background:rgba(52,152,219,.18);color:#7fb8e6}
+  .b-qualified{background:rgba(155,89,182,.18);color:#c39bd3}
+  .b-visit{background:rgba(230,126,34,.18);color:#eb9a5c}
+  .b-won{background:rgba(39,174,96,.2);color:#6dd49a}
+  .b-lost{background:rgba(192,57,43,.2);color:#e08a80}
+  select.status-sel{background:var(--black-soft);border:1px solid var(--border);color:var(--white);padding:6px 8px;border-radius:5px;font-size:.74rem;outline:none}
+  select.status-sel:focus{border-color:var(--gold)}
+  .notes-in{background:var(--black-soft);border:1px solid var(--border);color:var(--white-dim);padding:6px 8px;border-radius:5px;font-size:.76rem;width:100%;outline:none;font-family:'Inter';resize:vertical;min-height:34px}
+  .notes-in:focus{border-color:var(--gold)}
+  .wa{color:var(--gold);text-decoration:none;font-size:.74rem;letter-spacing:.06em}
+  .wa:hover{color:var(--gold-light)}
+  .empty{padding:60px 20px;text-align:center;color:var(--white-muted)}
+  .status-msg{font-size:.72rem;color:var(--white-muted)}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--border-strong);border-top-color:var(--gold);border-radius:50%;animation:s .7s linear infinite;vertical-align:middle}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .setup-banner{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.4);color:#e08a80;padding:14px 18px;border-radius:8px;margin-bottom:20px;font-size:.82rem;line-height:1.6}
+  .setup-banner code{background:rgba(0,0,0,.4);padding:2px 6px;border-radius:4px;color:var(--gold-light)}
+  @media(max-width:640px){.wrap{padding:18px}header{padding:16px 18px}}
+  /* modal */
+  .modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow:auto}
+  .modal-ov.open{display:flex}
+  .modal{background:var(--black-card);border:1px solid var(--border-strong);border-radius:12px;width:100%;max-width:520px;padding:28px}
+  .modal h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;margin-bottom:4px}
+  .modal .sub{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:22px}
+  .fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .fg label{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white-muted)}
+  .fg input,.fg select,.fg textarea{background:var(--black-soft);border:1px solid var(--border);color:var(--white);padding:10px 13px;border-radius:6px;font-family:'Inter';font-size:.86rem;outline:none}
+  .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+  .fg select option{background:var(--black-soft)}
+  .fg textarea{resize:vertical;min-height:70px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .modal-actions{display:flex;gap:10px;margin-top:8px}
+  .modal-actions .btn{flex:1;padding:11px;justify-content:center}
+  .req{color:var(--gold)}
+  @media(max-width:520px){.frow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Balaji <span>Homes</span><small>Leads CRM</small></div>
+  <div class="head-actions">
+    <span id="liveStatus" class="status-msg"></span>
+    <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+    <button class="btn ghost" onclick="openModal()">+ Add Lead</button>
+    <button class="btn" onclick="loadLeads()">Refresh</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="setupBanner" class="setup-banner" style="display:none">
+    <strong>Setup needed:</strong> paste your Google Apps Script Web App URL into the <code>API_URL</code> variable at the top of this file's script, then reload.
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="Search name, phone, email, interest…" oninput="render()">
+    <select id="filterStatus" onchange="render()">
+      <option value="">All Statuses</option>
+      <option>New</option><option>Contacted</option><option>Qualified</option>
+      <option>Visit Scheduled</option><option>Won</option><option>Lost</option>
+    </select>
+    <select id="sortBy" onchange="render()">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Name</th><th>Contact</th><th>Interest</th>
+          <th>Budget</th><th>Message</th><th>Status</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD LEAD MODAL -->
+<div class="modal-ov" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3>Add Lead</h3>
+    <div class="sub">Manual Entry</div>
+    <div class="frow">
+      <div class="fg"><label>Full Name <span class="req">*</span></label><input id="m-name" type="text" placeholder="Customer name"></div>
+      <div class="fg"><label>Phone <span class="req">*</span></label><input id="m-phone" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+    </div>
+    <div class="fg"><label>Email</label><input id="m-email" type="email" placeholder="you@email.com"></div>
+    <div class="frow">
+      <div class="fg"><label>Property Interest</label>
+        <select id="m-interest">
+          <option value="">Select</option>
+          <option>Residential – Flat / Apartment</option>
+          <option>Residential – Builder Floor</option>
+          <option>Residential – Villa / Independent House</option>
+          <option>Residential Plot</option>
+          <option>Commercial – Retail / Shop</option>
+          <option>Commercial – Office Space</option>
+          <option>Investment / Advisory</option>
+        </select>
+      </div>
+      <div class="fg"><label>Budget Range</label>
+        <select id="m-budget">
+          <option value="">Select</option>
+          <option>Under ₹30 Lakh</option>
+          <option>₹30 – ₹60 Lakh</option>
+          <option>₹60 Lakh – ₹1 Crore</option>
+          <option>₹1 – ₹2 Crore</option>
+          <option>Above ₹2 Crore</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Source</label>
+        <select id="m-source">
+          <option>Walk-in</option><option>Phone Call</option><option>WhatsApp</option>
+          <option>Referral</option><option>Broker</option><option>Social Media</option>
+          <option>Manual</option>
+        </select>
+      </div>
+      <div class="fg"><label>Status</label>
+        <select id="m-status">
+          <option>New</option><option>Contacted</option><option>Qualified</option>
+          <option>Visit Scheduled</option><option>Won</option><option>Lost</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Message / Notes</label><textarea id="m-message" placeholder="Requirements, remarks…"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn" id="m-save" onclick="saveManual(this)">Save Lead</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Paste your Apps Script Web App URL here ──
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwTexiVy3HErUpQCKf5yCB98R3TXBNx5RDuMB2yhlcVRy4OoTEN9i_7RUa1SUKQf6Q/exec';
+
+  const STATUSES = ['New','Contacted','Qualified','Visit Scheduled','Won','Lost'];
+  const BADGE = {'New':'b-new','Contacted':'b-contacted','Qualified':'b-qualified','Visit Scheduled':'b-visit','Won':'b-won','Lost':'b-lost'};
+  let LEADS = [];
+
+  function setStatus(t){ document.getElementById('liveStatus').innerHTML = t; }
+
+  async function loadLeads(){
+    if (API_URL.indexOf('PASTE_YOUR') === 0){
+      document.getElementById('setupBanner').style.display='block';
+      renderKPIs(); return;
+    }
+    setStatus('<span class="spin"></span> Loading…');
+    try{
+      const r = await fetch(API_URL + '?action=list');
+      const d = await r.json();
+      LEADS = (d.leads||[]).filter(l => l.id);
+      setStatus('Updated ' + new Date().toLocaleTimeString());
+      render();
+    }catch(err){
+      setStatus('Connection failed');
+    }
+  }
+
+  function phoneDigits(p){ return String(p||'').replace(/[^\d]/g,''); }
+
+  function render(){
+    renderKPIs();
+    const q = document.getElementById('search').value.toLowerCase().trim();
+    const fs = document.getElementById('filterStatus').value;
+    const sort = document.getElementById('sortBy').value;
+
+    let rows = LEADS.filter(l=>{
+      const hay = (l.name+' '+l.phone+' '+l.email+' '+l.interest+' '+l.message).toLowerCase();
+      const matchQ = !q || hay.includes(q);
+      const matchS = !fs || (l.status||'New')===fs;
+      return matchQ && matchS;
+    });
+
+    rows.sort((a,b)=>{
+      if(sort==='name') return (a.name||'').localeCompare(b.name||'');
+      const ta=new Date(a.timestamp).getTime()||0, tb=new Date(b.timestamp).getTime()||0;
+      return sort==='oldest' ? ta-tb : tb-ta;
+    });
+
+    const tb = document.getElementById('tbody');
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="8"><div class="empty">No leads yet. New website enquiries will appear here.</div></td></tr>'; return; }
+
+    tb.innerHTML = rows.map(l=>{
+      const st = l.status||'New';
+      const dt = l.timestamp ? new Date(l.timestamp).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'}) : '';
+      const tm = l.timestamp ? new Date(l.timestamp).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}) : '';
+      const wa = phoneDigits(l.phone);
+      const opts = STATUSES.map(s=>`<option ${s===st?'selected':''}>${s}</option>`).join('');
+      return `<tr>
+        <td class="muted">${dt}<br><span class="muted">${tm}</span></td>
+        <td><span class="name">${esc(l.name)}</span><br><span class="muted">${esc(l.source||'Website')}</span></td>
+        <td>${esc(l.phone)}<br>${l.email?`<span class="muted">${esc(l.email)}</span><br>`:''}${wa?`<a class="wa" href="https://wa.me/91${wa.slice(-10)}" target="_blank">WhatsApp →</a>`:''}</td>
+        <td>${esc(l.interest)||'<span class="muted">—</span>'}</td>
+        <td>${esc(l.budget)||'<span class="muted">—</span>'}</td>
+        <td style="max-width:220px">${esc(l.message)||'<span class="muted">—</span>'}</td>
+        <td><span class="badge ${BADGE[st]}">${st}</span><br><select class="status-sel" style="margin-top:6px" onchange="updateLead('${l.id}','status',this.value)">${opts}</select></td>
+        <td><textarea class="notes-in" placeholder="Add note…" onblur="updateLead('${l.id}','notes',this.value)">${esc(l.notes||'')}</textarea></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderKPIs(){
+    const c = {total:LEADS.length, New:0, Won:0, active:0};
+    LEADS.forEach(l=>{ const s=l.status||'New'; if(c[s]!==undefined)c[s]++; if(s!=='Won'&&s!=='Lost')c.active++; });
+    const today = LEADS.filter(l=>{ const d=new Date(l.timestamp); const n=new Date(); return d.toDateString()===n.toDateString(); }).length;
+    const cards=[['Total Leads',c.total],['New',c.New],['Active Pipeline',c.active],['Won',c.Won],['Today',today]];
+    document.getElementById('kpis').innerHTML = cards.map(([l,n])=>`<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  }
+
+  async function updateLead(id, field, value){
+    const lead = LEADS.find(l=>String(l.id)===String(id));
+    if(lead) lead[field]=value;
+    if(field==='status') render();
+    if(API_URL.indexOf('PASTE_YOUR')===0) return;
+    try{
+      const params = new URLSearchParams({action:'update', id});
+      params.set(field, value);
+      await fetch(API_URL + '?' + params.toString());
+      setStatus('Saved ' + new Date().toLocaleTimeString());
+    }catch(e){ setStatus('Save failed'); }
+  }
+
+  function exportCSV(){
+    const head=['Date','Name','Phone','Email','Interest','Budget','Message','Source','Status','Notes'];
+    const lines=[head.join(',')];
+    LEADS.forEach(l=>{
+      const row=[new Date(l.timestamp).toLocaleString('en-IN'),l.name,l.phone,l.email,l.interest,l.budget,l.message,l.source,l.status,l.notes]
+        .map(v=>`"${String(v||'').replace(/"/g,'""')}"`);
+      lines.push(row.join(','));
+    });
+    const blob=new Blob([lines.join('\n')],{type:'text/csv'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='balaji-homes-leads-'+new Date().toISOString().slice(0,10)+'.csv';
+    a.click();
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  // ── Manual add lead ──
+  function openModal(){ document.getElementById('modal').classList.add('open'); }
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+  function mval(id){ return document.getElementById(id).value.trim(); }
+
+  async function saveManual(btn){
+    const name=mval('m-name'), phone=mval('m-phone');
+    if(!name || !phone){
+      btn.textContent='Name & phone required';
+      btn.style.background='#c0392b'; btn.style.color='#fff';
+      setTimeout(()=>{ btn.textContent='Save Lead'; btn.style.background=''; btn.style.color=''; },2200);
+      return;
+    }
+    btn.textContent='Saving…'; btn.disabled=true;
+
+    const data={
+      name, phone, email:mval('m-email'), interest:mval('m-interest'),
+      budget:mval('m-budget'), source:mval('m-source'), status:mval('m-status'),
+      message:mval('m-message')
+    };
+
+    // optimistic add so it shows instantly
+    LEADS.unshift({ id:'TMP'+Date.now(), timestamp:new Date().toISOString(), notes:'', ...data });
+    render();
+
+    if(API_URL.indexOf('PASTE_YOUR')===0){
+      finishSave(btn); return;
+    }
+    try{
+      const params=new URLSearchParams({action:'add', ...data});
+      await fetch(API_URL+'?'+params.toString());
+      setStatus('Lead added '+new Date().toLocaleTimeString());
+      finishSave(btn);
+      loadLeads(); // re-sync to get the real server ID
+    }catch(e){
+      setStatus('Add failed');
+      btn.textContent='Save Lead'; btn.disabled=false;
+    }
+  }
+
+  function finishSave(btn){
+    ['m-name','m-phone','m-email','m-interest','m-budget','m-message'].forEach(id=>document.getElementById(id).value='');
+    btn.textContent='Save Lead'; btn.disabled=false;
+    closeModal();
+  }
+
+  loadLeads();
+  setInterval(loadLeads, 60000); // auto-refresh every 60s
+</script>
+</body>
+</html>
